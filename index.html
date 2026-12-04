@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#241d2a" />
+  <title>Una sorpresa para ti ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+    :root {
+      --peach: #ffad9b;
+      --cream: #fff5ef;
+      --ink: #241d2a;
+      --glass: rgba(38, 29, 39, .48);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; color: var(--cream);
+      font-family: 'DM Sans', sans-serif; overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 82% 42%, rgba(255,184,132,.92) 0, rgba(210,121,111,.45) 20%, transparent 48%),
+        linear-gradient(180deg, #68769a 0%, #b17d83 37%, #f0a477 58%, #322b3c 100%);
+      display: grid; place-items: center; padding: 28px 16px;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.23;
+      background: radial-gradient(ellipse at 50% 100%, #100e1a 0, transparent 58%);
+    }
+    .scene { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+    .sun { position:absolute; width:90px; height:90px; border-radius:50%; right:13%; top:35%;
+      background:#ffe2b0; box-shadow:0 0 70px 28px rgba(255,205,151,.45); }
+    .mountain { position:absolute; bottom:-8%; width:120%; height:48%; left:-10%;
+      background:linear-gradient(145deg,#343448,#171b2c); clip-path:polygon(0 72%,13% 40%,23% 62%,38% 19%,51% 59%,66% 26%,80% 65%,91% 37%,100% 66%,100% 100%,0 100%); }
+    .mountain.back { bottom:4%; opacity:.5; transform:scale(1.12); background:#4c4a61; }
+    .stars { position:absolute; inset:0; opacity:.35; background-image:radial-gradient(#fff 1px,transparent 1.5px); background-size:83px 91px; }
+    .wrap { position:relative; z-index:1; width:min(100%, 510px); }
+    .envelope-stage { min-height:560px; display:grid; place-items:center; transition:opacity .7s, transform .7s; }
+    .envelope-stage.hide { opacity:0; transform:translateY(-22px) scale(.94); pointer-events:none; position:absolute; inset:0; }
+    .intro { text-align:center; margin-bottom:28px; }
+    .eyebrow { letter-spacing:.34em; font-size:.72rem; text-transform:uppercase; opacity:.85; }
+    .intro h1 { font-family:'Great Vibes',cursive; font-size:clamp(3.2rem,12vw,5rem); font-weight:400; line-height:1; margin:12px 0 8px; }
+    .intro p { color:#fff0e9; margin:0; font-size:.96rem; }
+    .envelope { width:min(88vw,360px); height:230px; position:relative; cursor:pointer; filter:drop-shadow(0 22px 35px rgba(20,13,25,.35)); }
+    .env-base { position:absolute; inset:0; border-radius:12px; background:linear-gradient(135deg,#f5b7a6,#d87978); overflow:hidden; }
+    .env-base::before,.env-base::after { content:""; position:absolute; bottom:0; width:0;height:0;border-style:solid; }
+    .env-base::before { left:0;border-width:0 180px 145px 0;border-color:transparent transparent #e99a91 transparent; }
+    .env-base::after { right:0;border-width:0 0 145px 180px;border-color:transparent transparent #d98786 transparent; }
+    .flap { position:absolute; top:0; left:0; width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-top:135px solid #ffc8b3; transform-origin:top; transition:transform .65s; z-index:3; }
+    .seal { position:absolute; z-index:4; left:50%; top:48%; transform:translate(-50%,-50%); width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#9f3947;color:#fff;font-size:1.5rem;box-shadow:0 4px 14px #74303d66; }
+    .envelope:hover .seal { transform:translate(-50%,-50%) scale(1.08); }
+    .tap { margin-top:28px; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.13); color:white; border-radius:999px; padding:14px 24px; font:600 .9rem 'DM Sans'; cursor:pointer; backdrop-filter:blur(10px); transition:.2s; }
+    .tap:hover { background:rgba(255,255,255,.24); transform:translateY(-2px); }
+    .card { display:none; position:relative; overflow:hidden; padding:35px 28px 28px; border:1px solid rgba(255,255,255,.58); border-radius:28px;
+      background:linear-gradient(155deg,rgba(53,48,66,.58),rgba(31,26,36,.78)); backdrop-filter:blur(18px);
+      box-shadow:0 25px 80px rgba(20,13,25,.38); animation:rise .85s cubic-bezier(.2,.8,.2,1) both; }
+    .card.show { display:block; }
+    @keyframes rise { from{opacity:0;transform:translateY(35px) scale(.97)} to{opacity:1;transform:none} }
+    .ribbon { position:absolute; top:18px; left:-35px; transform:rotate(-35deg); background:#a83242; padding:8px 42px; font-size:.72rem; box-shadow:0 5px 15px #100e1a55; }
+    .topline { text-align:center; letter-spacing:.38em; font-size:.72rem; margin:15px 0 5px; color:#ffe4d9; }
+    .card h2 { font:400 clamp(3.3rem,12vw,5.2rem)/.95 'Great Vibes',cursive; text-align:center; margin:12px 0 8px; }
+    .flight { display:flex; justify-content:center; align-items:center; gap:10px; color:var(--peach); font-size:1.45rem; margin:8px 0 20px; }
+    .message { text-align:center; line-height:1.65; font-size:.96rem; color:#fff1eb; max-width:380px; margin:0 auto 25px; }
+    .details { display:grid; grid-template-columns:1fr 1fr; border:1px solid rgba(255,255,255,.3); border-radius:18px; background:rgba(255,255,255,.09); padding:17px 12px; margin:0 0 18px; }
+    .detail { display:flex; align-items:center; justify-content:center; gap:11px; }
+    .detail + .detail { border-left:1px solid rgba(255,255,255,.28); }
+    .detail .ico { color:var(--peach); font-size:1.7rem; }
+    .detail small { display:block; color:#f4d9d3; font-size:.76rem; margin-bottom:4px; }
+    .detail strong { font-size:1rem; }
+    .countbox { border:1px solid rgba(255,173,155,.48); background:rgba(20,16,25,.28); border-radius:20px; padding:18px 14px 16px; text-align:center; }
+    .count-title { letter-spacing:.17em; font-size:.76rem; font-weight:700; margin:0 0 15px; }
+    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .time { border:1px solid rgba(255,173,155,.5); border-radius:14px; padding:12px 4px 10px; background:rgba(255,255,255,.055); }
+    .time b { display:block; font-size:clamp(1.55rem,6vw,2.15rem); line-height:1.1; font-variant-numeric:tabular-nums; }
+    .time span { font-size:.68rem; color:#f7dcd5; }
+    .route { display:flex; align-items:center; justify-content:space-between; margin:24px 18px 2px; color:var(--peach); font-size:1.35rem; }
+    .route .line { flex:1; border-top:2px dashed rgba(255,245,239,.8); margin:0 12px; position:relative; }
+    .route .heart { color:#fff2ec; font-size:1.1rem; position:absolute; left:50%; top:-15px; transform:translateX(-50%); background:#302936; padding:0 7px; }
+    .foot { text-align:center; font-family:'Great Vibes',cursive; font-size:2rem; margin:15px 0 0; color:#ffc0ae; }
+    .note { text-align:center; font-size:.72rem; color:rgba(255,245,239,.72); margin:13px 0 0; }
+    @media(max-width:390px) { .card{padding:30px 17px 22px}.details{padding:14px 5px}.detail{gap:7px}.detail strong{font-size:.88rem}.time{padding:10px 2px}.count-title{font-size:.68rem} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation:none!important;transition:none!important} }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="stars"></div><div class="sun"></div>
+    <div class="mountain back"></div><div class="mountain"></div>
+  </div>
+
+  <main class="wrap">
+    <section class="envelope-stage" id="envelopeStage">
+      <div>
+        <div class="intro">
+          <div class="eyebrow">Tengo algo para ti</div>
+          <h1>Una pequeña sorpresa...</h1>
+          <p>Hay regalos que no vienen envueltos. ❤️</p>
+        </div>
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la invitación">
+          <div class="env-base"></div><div class="flap"></div><div class="seal">♥</div>
+        </div>
+        <div style="text-align:center">
+          <button class="tap" id="openBtn">Abrir mi sorpresa ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="card" id="invitation">
+      <div class="ribbon">Un regalo para ti ♥</div>
+      <div class="topline">— S O R P R E S A —</div>
+      <h2>Nos vamos de<br>viaje</h2>
+      <div class="flight">♡ <span>✈</span> ♡</div>
+      <p class="message">
+        Prepara tu maleta, tu mejor energía y muchas ganas de vivir
+        una nueva aventura conmigo. No te diré a dónde vamos todavía…
+        ¡esa también es parte de la sorpresa! ✨
+      </p>
+
+      <section class="details" aria-label="Detalles de salida">
+        <div class="detail"><span class="ico">▦</span><div><small>Fecha de salida</small><strong>Sábado 5 de diciembre</strong></div></div>
+        <div class="detail"><span class="ico">◷</span><div><small>Hora</small><strong>4:00 a. m.</strong></div></div>
+      </section>
+
+      <section class="countbox">
+        <p class="count-title">⌛ FALTA PARA NUESTRA AVENTURA ⌛</p>
+        <div class="countdown">
+          <div class="time"><b id="days">00</b><span>Días</span></div>
+          <div class="time"><b id="hours">00</b><span>Horas</span></div>
+          <div class="time"><b id="minutes">00</b><span>Minutos</span></div>
+          <div class="time"><b id="seconds">00</b><span>Segundos</span></div>
+        </div>
+      </section>
+
+      <div class="route"><span>📍</span><div class="line"><span class="heart">♡</span></div><span>⛰</span></div>
+      <p class="foot">Lo mejor será vivirlo contigo.</p>
+      <p class="note">P. D. No hagas planes… ya tienes uno conmigo. ❤️</p>
+    </article>
+  </main>
+
+  <script>
+    // Hora de Colombia (UTC-5): sábado 5 de diciembre de 2026, 4:00 a. m.
+    const departure = new Date('2026-12-05T04:00:00-05:00').getTime();
+    const $ = id => document.getElementById(id);
+
+    function updateCountdown() {
+      const distance = departure - Date.now();
+      if (distance <= 0) {
+        $('days').textContent = '00';
+        $('hours').textContent = '00';
+        $('minutes').textContent = '00';
+        $('seconds').textContent = '00';
+        $('count-title').textContent = '¡ES HORA DE NUESTRA AVENTURA! ❤️';
+        return;
+      }
+      $('days').textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
+      $('hours').textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
+      $('minutes').textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
+      $('seconds').textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function reveal() {
+      $('envelopeStage').classList.add('hide');
+      $('invitation').classList.add('show');
+      updateCountdown();
+    }
+    $('openBtn').addEventListener('click', reveal);
+    $('envelope').addEventListener('click', reveal);
+    $('envelope').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); }
+    });
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
